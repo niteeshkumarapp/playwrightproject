@@ -1,0 +1,25 @@
+{
+  "name": "typescriptdemo",
+  "version": "1.0.0",
+  "description": "Playwright Session",
+  "license": "ISC",
+  "author": "niteeshkumar",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+  
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:debug": "npx playwright test --debug",
+    "report": "npx playwright show-report"
+},
+
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
