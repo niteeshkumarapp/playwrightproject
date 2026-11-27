@@ -1,7 +1,8 @@
 import dotenv from 'dotenv';
 import { defineConfig, devices } from '@playwright/test';
+dotenv.config();
 
-module.exports = defineConfig({
+export default defineConfig({
 
     // Test folder
     testDir: './tests',
@@ -13,10 +14,7 @@ module.exports = defineConfig({
     timeout: 300000, 
 
     // Reporter configuration
-    reporter: [
-        ['list'],
-        ['html', { open: 'never' }]
-    ],
+    reporter:'html',
 
     // Global test configuration
     use: {
