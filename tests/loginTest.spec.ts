@@ -1,8 +1,4 @@
 import { test,expect } from "@playwright/test";
-import { Page } from "@playwright/test";
-import { text } from "node:stream/iter";
-import process from "process";
-
 
   const EMAIL=process.env.EMAIL!;
   const PASSWORD=process.env.PASSWORD!;
