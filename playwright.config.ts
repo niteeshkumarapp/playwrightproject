@@ -19,6 +19,7 @@ export default defineConfig({
     // Global test configuration
     use: {
         baseURL:process.env.BASE_URL,
+       
 
         headless: false,
         actionTimeout: 15000,

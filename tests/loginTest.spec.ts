@@ -1,33 +1,32 @@
-import { test,expect } from "@playwright/test";
 
-  const EMAIL=process.env.EMAIL!;
-  const PASSWORD=process.env.PASSWORD!;
+import { test, expect } from "@playwright/test";
+import { LoginPage } from "../Pages/LoginPage";
+import { HomePage } from "../Pages/HomePage";
 
-/* async function login(page:Page,Email: string, Password: string) 
-{
-  await page.goto(`/login`);
-  await page.locator("//input[@data-qa='login-email']").fill(Email);
-  await page.locator("//input[@data-qa='login-password']").fill(Password);
-  await page.locator("//button[@data-qa='login-button']").click();
-} */
-
+const EMAIL= process.env.EMAIL!;
+const PASSWORD= process.env.PASSWORD!;
 
 test.describe("Logged in to go -> Dashboard", () => {
 
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/login");
+    test.beforeEach(async ({ page }) => {
 
-    await page.locator("//input[@data-qa='login-email']").fill(EMAIL);
-    await page.locator("//input[@data-qa='login-password']").fill(PASSWORD);
+        const loginpage = new LoginPage(page);
 
-    await page.locator("//button[@data-qa='login-button']").click();
-  });
+        await loginpage.navigate();
+        await loginpage.enterusername(EMAIL);
+        await loginpage.enterpassword(PASSWORD);
+        await loginpage.clickloginbutton();
 
-  test("Verify login functionality", async ({ page }) => {
+    });
 
-      const logout = page.locator("//a[@href='/logout']");
-      await expect(logout).toBeVisible();
+   test("Verify login functionality", async ({ page }) => {
 
-  });
+    const homepage = new HomePage(page);
+
+    const logoutText = await homepage.getLogoutText();
+
+    expect(logoutText?.trim()).toBe("Logout");
+
+});
 
 });
